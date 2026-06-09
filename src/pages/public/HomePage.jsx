@@ -9,11 +9,25 @@ import { APP_NAME, APP_TAGLINE } from '../../lib/constants';
 export default function HomePage() {
   const { menus, loading, error } = useMenus();
   const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [searchTerm, setSearchTerm] = useState('');
 
   const filtered = useMemo(() => {
-    if (selectedCategory === 'Semua') return menus;
-    return menus.filter((m) => m.category === selectedCategory);
-  }, [menus, selectedCategory]);
+    let result = menus;
+
+    if (selectedCategory !== 'Semua') {
+      result = result.filter(
+        (m) => m.category === selectedCategory
+      );
+    }
+
+    if (searchTerm) {
+      result = result.filter((m) =>
+        m.name.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    return result;
+  }, [menus, selectedCategory, searchTerm]);
 
   return (
     <div className="min-h-screen bg-warm-50">
@@ -44,13 +58,24 @@ export default function HomePage() {
       {/* ── Menu Section ── */}
       <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         {/* Section header */}
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h2 className="section-title">Menu Kami</h2>
-            <p className="text-sm text-ink-400 mt-0.5">
-              {loading ? 'Memuat...' : `${menus.length} pilihan tersedia`}
-            </p>
+        <div className="mb-6 flex flex-col gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="section-title">Menu Kami</h2>
+              <p className="text-sm text-ink-400 mt-0.5">
+                {loading ? 'Memuat...' : `${menus.length} pilihan tersedia`}
+              </p>
+            </div>
+
+            <input
+              type="text"
+              placeholder="Cari menu..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full sm:w-72 rounded-xl border border-ink-200 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
           </div>
+
           <CategoryFilter
             selected={selectedCategory}
             onChange={setSelectedCategory}
