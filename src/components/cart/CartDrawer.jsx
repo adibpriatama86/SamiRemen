@@ -31,9 +31,9 @@ export default function CartDrawer() {
     totalPrice, totalItems, clearCart,
   } = useCart();
 
-  const [step,       setStep]       = useState('cart');
+  const [step, setStep] = useState('cart');
   const [submitting, setSubmitting] = useState(false);
-  const [error,      setError]      = useState('');
+  const [error, setError] = useState('');
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
 
@@ -49,7 +49,7 @@ export default function CartDrawer() {
       const orderDetails = items.map(({ id, name, price, qty }) => ({ id, name, price, qty }));
       const { error: dbError } = await supabase.from('orders').insert({
         customer_name: customerName,
-        total_price:   totalPrice,
+        total_price: totalPrice,
         order_details: orderDetails,
       });
       if (dbError) throw dbError;
@@ -146,9 +146,12 @@ export default function CartDrawer() {
                       </button>
                     </div>
 
-                    <button onClick={() => removeItem(item.id)} aria-label="Hapus item"
-                      className="ml-1 text-ink-300 hover:text-red-500 transition-colors">
-                      <Trash2 size={14} />
+                    <button
+                      onClick={() => removeItem(item.id)}
+                      aria-label="Hapus item"
+                      className="ml-1 text-black hover:text-red-500 transition-colors"
+                    >
+                      <Trash2 size={20} strokeWidth={2.5} />
                     </button>
                   </div>
                 ))
@@ -189,7 +192,7 @@ export default function CartDrawer() {
                   placeholder="cth: Budi Santoso"
                   className={`input ${errors.customerName ? 'border-red-400 focus:ring-red-400/20' : ''}`}
                   {...register('customerName', {
-                    required:  'Nama wajib diisi',
+                    required: 'Nama wajib diisi',
                     minLength: { value: 2, message: 'Nama minimal 2 karakter' },
                   })}
                 />
