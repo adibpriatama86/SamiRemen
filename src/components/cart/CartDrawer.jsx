@@ -118,7 +118,7 @@ export default function CartDrawer() {
                       <img
                         src={item.image_url}
                         alt={item.name}
-                        className="h-13 w-13 rounded-lg object-cover flex-shrink-0 border border-ink-100"
+                        className="h-14 w-14 rounded-lg object-cover flex-shrink-0 border border-ink-100"
                       />
                     ) : (
                       <div className="h-12 w-12 rounded-lg bg-warm-100 border border-ink-200 flex-shrink-0 flex items-center justify-center">
